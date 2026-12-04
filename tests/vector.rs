@@ -177,3 +177,16 @@ fn a_dangling_link_is_reported() {
     assert_eq!(result.anomalies[0].kind, olog::AnomalyKind::DanglingLink);
     assert_eq!(result.anomalies[0].target, "ghost");
 }
+
+#[test]
+fn an_empty_ontology_is_casual() {
+    let dir = tempdir("casual");
+    // no ontology.tsv at all — and the log file does not exist yet
+    let mut log = Olog::open(&dir).expect("open");
+    log.emit("Request", "a", "queued", None, None).expect("emit");
+    log.emit("Request", "a", "running", None, None).expect("emit");
+
+    let result = log.replay();
+    assert!(result.anomalies.is_empty());
+    assert_eq!(result.states["Request"]["a"].state, "running");
+}

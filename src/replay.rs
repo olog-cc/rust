@@ -181,13 +181,20 @@ pub fn replay(events: &[OlogEvent], onto: &Ontology) -> ReplayResult {
     let mut ordered: Vec<&OlogEvent> = events.iter().collect();
     ordered.sort_by_key(|e| e.seq); // stable
 
+    // An ontology that declares no types at all is no contract — the log is then
+    // folded in "casual" mode: states are still computed, but nothing is checked.
+    // The moment you declare a type, the checks light up.
+    let strict = !onto.types.is_empty();
+
     for e in &ordered {
         let Some(t) = onto.types.get(&e.entity_type) else {
-            anomalies.push(anomaly(
-                e,
-                AnomalyKind::InvalidProp,
-                format!("type \"{}\" is not declared in the ontology", e.entity_type),
-            ));
+            if strict {
+                anomalies.push(anomaly(
+                    e,
+                    AnomalyKind::InvalidProp,
+                    format!("type \"{}\" is not declared in the ontology", e.entity_type),
+                ));
+            }
             apply(&mut states, &mut id_index, &mut last_seq, e);
             continue;
         };
