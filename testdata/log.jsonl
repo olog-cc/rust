@@ -1,0 +1,8 @@
+{"seq":0,"ts":1000,"run":"r1","type":"Job","id":"j1","op":"queued","props":{"cmd":"build"},"links":{}}
+{"seq":1,"ts":1001,"run":"r1","type":"Request","id":"q1","op":"queued","props":{"method":"GET"},"links":{}}
+{"seq":2,"ts":1002,"run":"r1","type":"Request","id":"q1","op":"running","props":{},"links":{"caused_by":["j1"]}}
+{"seq":3,"ts":1003,"run":"r1","type":"Job","id":"j1","op":"running","props":{}}
+{"seq":4,"ts":1004,"run":"r1","type":"Job","id":"j1","op":"failed","props":{"reason":"timeout"},"links":{}}
+{"seq":5,"ts":1005,"run":"r1","type":"Request","id":"q1","op":"failed","props":{"reason":"upstream"},"links":{"caused_by":["j1"]}}
+{"seq":6,"ts":1006,"run":"r1","type":"Request","id":"q2","op":"running","props":{}}
+{"seq":7,"ts":1007,"run":"r1","type":"Request","id":"q2","op":"completed","props":{"code":200},"links":{"caused_by":["j-404"]}}

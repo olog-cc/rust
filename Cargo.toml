@@ -1,0 +1,12 @@
+[package]
+name = "olog"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "olog — the log is the state machine. Ontology-organized logging for the AI era."
+repository = "https://github.com/olog-cc/rust"
+keywords = ["logging", "ontology", "state-machine", "agents", "debugging"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

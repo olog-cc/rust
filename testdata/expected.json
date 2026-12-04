@@ -1,0 +1,15 @@
+{
+  "states": {
+    "Job": {
+      "j1": { "state": "failed", "props": { "cmd": "build", "reason": "timeout" } }
+    },
+    "Request": {
+      "q1": { "state": "failed", "props": { "method": "GET", "reason": "upstream" } },
+      "q2": { "state": "completed", "props": { "code": 200 } }
+    }
+  },
+  "anomalies": [
+    { "seq": 6, "kind": "unknown_entity", "type": "Request", "id": "q2", "op": "running", "rel": "", "target": "" },
+    { "seq": 7, "kind": "dangling_link", "type": "Request", "id": "q2", "op": "completed", "rel": "caused_by", "target": "j-404" }
+  ]
+}

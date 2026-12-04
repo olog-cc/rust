@@ -1,0 +1,16 @@
+type	Request
+enum	Request	state	queued,running,completed,failed
+trans	Request	queued	running
+trans	Request	running	completed
+trans	Request	running	failed
+
+type	Job
+req	Job	cmd
+enum	Job	state	queued,running,done,failed
+trans	Job	queued	running
+trans	Job	running	done
+trans	Job	running	failed
+
+rel	caused_by
+rfrom	caused_by	Request
+rto	caused_by	Job
